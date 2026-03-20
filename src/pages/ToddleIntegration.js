@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link2, Plus, RefreshCw, CheckCircle2, ExternalLink, Trash2, AlertCircle } from 'lucide-react';
-import { generateId, formatDate, getSubjectColor } from '../lib/storage';
+import { generateId, getSubjectColor } from '../lib/storage';
 
 export default function ToddleIntegration({ data, updateData, showNotification }) {
   const [loading, setLoading] = useState(false);
@@ -135,7 +135,7 @@ export default function ToddleIntegration({ data, updateData, showNotification }
           {/* Pending assignments */}
           {pending.length > 0 && (
             <div style={{ marginBottom:20 }}>
-              <h3 style={{ fontSize:14, fontWeight:600, marginBottom:10, color:'var(--text2)', textTransform:'uppercase', letterSpacing:'0.3px', fontSize:12 }}>PENDING</h3>
+              <h3 style={{ fontSize:12, fontWeight:600, marginBottom:10, color:'var(--text2)', textTransform:'uppercase', letterSpacing:'0.3px' }}>PENDING</h3>
               <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
                 {pending.map(a => <AssignmentCard key={a.id} assignment={a} onMark={()=>markDone(a.id)} onDelete={()=>deleteAssignment(a.id)} />)}
               </div>
